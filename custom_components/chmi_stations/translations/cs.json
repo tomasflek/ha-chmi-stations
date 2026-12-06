@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Meteostanice ČHMÚ",
-        "description": "Vyber stanici. Seznam je seřazený podle vzdálenosti od domova, v závorce je, co stanice měří. Data se stahují z opendata.chmi.cz každých 5 minut.",
+        "description": "Vyber stanici. Seznam je seřazený podle vzdálenosti od domova, v závorce je, co stanice měří. ČHMÚ zveřejňuje nové hodnoty jednou za hodinu (po 10 minutách).",
         "data": {
           "station": "Stanice"
         }

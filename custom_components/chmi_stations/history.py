@@ -127,11 +127,12 @@ async def async_import_history(
             )
             for code, stats in aggregated.items():
                 target = targets[code]
-                if convert := target["convert"]:
-                    for stat in stats:
-                        for key in ("mean", "min", "max"):
-                            if key in stat:
-                                stat[key] = convert(stat[key])
+                convert = target["convert"] or (lambda value: value)
+                for stat in stats:
+                    for key in ("mean", "min", "max"):
+                        if key in stat:
+                            # Rounding hides float noise from averaging and unit conversion.
+                            stat[key] = round(convert(stat[key]), 3)
                 async_import_statistics(hass, target["metadata"], stats)
                 hours[target["entity_id"]] += len(stats)
             _LOGGER.info("Imported CHMI history of %s for %s-%02d", entry.title, year, month)

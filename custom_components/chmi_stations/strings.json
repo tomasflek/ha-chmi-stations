@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "CHMI weather station",
-        "description": "Pick a station. The list is sorted by distance from your home; the brackets show what the station measures. Data are downloaded from opendata.chmi.cz every 5 minutes.",
+        "description": "Pick a station. The list is sorted by distance from your home; the brackets show what the station measures. CHMI publishes new values once an hour (10-minute resolution).",
         "data": {
           "station": "Station"
         }

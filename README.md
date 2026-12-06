@@ -11,9 +11,10 @@ values, not a model forecast.
 - During setup you pick a station from a list **sorted by distance from your home**. Each entry
   shows what the station measures (pressure, wind, temperature, humidity, precipitation, …).
   You can add several stations, each as its own entry.
-- One sensor is created for every quantity the station measures. Data are checked every
-  5 minutes; a file is downloaded only when it changed (ETag), so the portal is not loaded
-  needlessly.
+- One sensor is created for every quantity the station measures. CHMI updates the files once
+  an hour (at about minute 2, UTC) with the 10-minute values of the previous hour, so the
+  newest value is 10–70 minutes old. The integration checks every 5 minutes and downloads a
+  file only when it changed (ETag), so the portal is not loaded needlessly.
 - A value older than 3 hours is reported as unavailable (station outage).
 - Every sensor has a `measured_at` attribute with the time of the observation (UTC).
 - No account or API key needed.
@@ -77,7 +78,7 @@ Home Assistant.
 
 Data are provided by the Czech Hydrometeorological Institute on its open data portal
 [opendata.chmi.cz](https://opendata.chmi.cz/). This integration is not an official CHMI product.
-Observations are published roughly 10–15 minutes after each 10-minute slot.
+Observations are published hourly, each file holding the 10-minute values of the previous hour.
 
 ## License
 
