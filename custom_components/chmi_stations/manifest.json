@@ -1,0 +1,17 @@
+{
+  "domain": "chmi_stations",
+  "name": "CHMI Weather Stations",
+  "codeowners": [
+    "@tomasflek"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/tomasflek/ha-chmi-stations",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tomasflek/ha-chmi-stations/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

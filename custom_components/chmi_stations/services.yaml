@@ -1,0 +1,17 @@
+import_history:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: chmi_stations
+    start:
+      required: true
+      example: "2026-11-01"
+      selector:
+        date:
+    end:
+      required: false
+      example: "2026-11-30"
+      selector:
+        date:

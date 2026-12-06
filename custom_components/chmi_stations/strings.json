@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CHMI weather station",
+        "description": "Pick a station. The list is sorted by distance from your home; the brackets show what the station measures. Data are downloaded from opendata.chmi.cz every 5 minutes.",
+        "data": {
+          "station": "Station"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not download the station list from opendata.chmi.cz."
+    },
+    "abort": {
+      "already_configured": "This station is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "t": {
+        "name": "Temperature"
+      },
+      "tma": {
+        "name": "Maximum temperature"
+      },
+      "tmi": {
+        "name": "Minimum temperature"
+      },
+      "tpm": {
+        "name": "Ground temperature (5 cm)"
+      },
+      "t05": {
+        "name": "Soil temperature 5 cm"
+      },
+      "t10": {
+        "name": "Soil temperature 10 cm"
+      },
+      "t20": {
+        "name": "Soil temperature 20 cm"
+      },
+      "t50": {
+        "name": "Soil temperature 50 cm"
+      },
+      "t100": {
+        "name": "Soil temperature 100 cm"
+      },
+      "h": {
+        "name": "Humidity"
+      },
+      "p": {
+        "name": "Pressure"
+      },
+      "f": {
+        "name": "Wind speed"
+      },
+      "fmax": {
+        "name": "Wind gust"
+      },
+      "fprum": {
+        "name": "Average wind speed"
+      },
+      "d": {
+        "name": "Wind direction"
+      },
+      "dmax": {
+        "name": "Gust direction"
+      },
+      "dprum": {
+        "name": "Average wind direction"
+      },
+      "sra10m": {
+        "name": "Precipitation (10 min)"
+      },
+      "ssv10m": {
+        "name": "Sunshine (10 min)"
+      },
+      "rglb10": {
+        "name": "Global radiation"
+      },
+      "rdif10": {
+        "name": "Diffuse radiation"
+      },
+      "reuv10": {
+        "name": "Erythemal UV radiation"
+      },
+      "scea": {
+        "name": "Snow depth"
+      },
+      "svha": {
+        "name": "Snow water equivalent"
+      },
+      "last_measurement": {
+        "name": "Last measurement"
+      }
+    }
+  },
+  "services": {
+    "import_history": {
+      "name": "Import history",
+      "description": "Downloads archived 10-minute observations of the station (available from 2018) and imports them as hourly long-term statistics of its enabled sensors, so history graphs show the past too. Existing hours are overwritten with the archived values.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Station",
+          "description": "The CHMI station to import."
+        },
+        "start": {
+          "name": "Start",
+          "description": "First day to import (UTC)."
+        },
+        "end": {
+          "name": "End",
+          "description": "Last day to import (UTC). Defaults to today."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meteostanice ČHMÚ",
+        "description": "Vyber stanici. Seznam je seřazený podle vzdálenosti od domova, v závorce je, co stanice měří. Data se stahují z opendata.chmi.cz každých 5 minut.",
+        "data": {
+          "station": "Stanice"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nepodařilo se stáhnout seznam stanic z opendata.chmi.cz."
+    },
+    "abort": {
+      "already_configured": "Tahle stanice už je přidaná."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "t": {
+        "name": "Teplota"
+      },
+      "tma": {
+        "name": "Maximální teplota"
+      },
+      "tmi": {
+        "name": "Minimální teplota"
+      },
+      "tpm": {
+        "name": "Přízemní teplota (5 cm)"
+      },
+      "t05": {
+        "name": "Teplota půdy 5 cm"
+      },
+      "t10": {
+        "name": "Teplota půdy 10 cm"
+      },
+      "t20": {
+        "name": "Teplota půdy 20 cm"
+      },
+      "t50": {
+        "name": "Teplota půdy 50 cm"
+      },
+      "t100": {
+        "name": "Teplota půdy 100 cm"
+      },
+      "h": {
+        "name": "Vlhkost"
+      },
+      "p": {
+        "name": "Tlak"
+      },
+      "f": {
+        "name": "Rychlost větru"
+      },
+      "fmax": {
+        "name": "Nárazy větru"
+      },
+      "fprum": {
+        "name": "Průměrná rychlost větru"
+      },
+      "d": {
+        "name": "Směr větru"
+      },
+      "dmax": {
+        "name": "Směr nárazů"
+      },
+      "dprum": {
+        "name": "Průměrný směr větru"
+      },
+      "sra10m": {
+        "name": "Srážky za 10 min"
+      },
+      "ssv10m": {
+        "name": "Sluneční svit za 10 min"
+      },
+      "rglb10": {
+        "name": "Globální záření"
+      },
+      "rdif10": {
+        "name": "Rozptýlené záření"
+      },
+      "reuv10": {
+        "name": "UV záření (erytemální)"
+      },
+      "scea": {
+        "name": "Výška sněhu"
+      },
+      "svha": {
+        "name": "Vodní hodnota sněhu"
+      },
+      "last_measurement": {
+        "name": "Poslední měření"
+      }
+    }
+  },
+  "services": {
+    "import_history": {
+      "name": "Importovat historii",
+      "description": "Stáhne archivovaná 10minutová měření stanice (k dispozici od roku 2018) a naimportuje je jako hodinové dlouhodobé statistiky jejích zapnutých senzorů, takže grafy historie ukážou i minulost. Hodiny, které už v HA jsou, se přepíšou hodnotami z archivu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Stanice",
+          "description": "Stanice ČHMÚ, jejíž data se mají importovat."
+        },
+        "start": {
+          "name": "Od",
+          "description": "První den importu (UTC)."
+        },
+        "end": {
+          "name": "Do",
+          "description": "Poslední den importu (UTC). Výchozí je dnešek."
+        }
+      }
+    }
+  }
+}
